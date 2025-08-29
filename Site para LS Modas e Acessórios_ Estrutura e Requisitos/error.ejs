@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erro - LS Modas e Acessórios</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513',
+                        secondary: '#F5F5DC',
+                        accent: '#D2B48C'
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-montserrat">
+    <div class="min-h-screen flex items-center justify-center px-4">
+        <div class="max-w-md w-full text-center">
+            <!-- Logo -->
+            <div class="mb-8">
+                <div class="bg-red-500 text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-exclamation-triangle text-2xl"></i>
+                </div>
+                <h1 class="font-playfair font-bold text-2xl text-primary">LS Modas e Acessórios</h1>
+            </div>
+            
+            <!-- Error Message -->
+            <div class="mb-8">
+                <h2 class="font-playfair font-bold text-4xl text-red-500 mb-4">Ops!</h2>
+                <h3 class="font-semibold text-2xl text-gray-800 mb-4">Algo deu errado</h3>
+                <p class="text-gray-600 mb-6">
+                    Ocorreu um erro inesperado. Nossa equipe foi notificada e está trabalhando para resolver o problema.
+                </p>
+                <% if (typeof error !== 'undefined' && error) { %>
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                    <p class="text-red-700 text-sm">
+                        <strong>Erro:</strong> <%= error.message || error %>
+                    </p>
+                </div>
+                <% } %>
+            </div>
+            
+            <!-- Actions -->
+            <div class="space-y-4">
+                <button onclick="window.location.reload()" class="block w-full bg-primary text-white px-6 py-3 rounded-lg hover:bg-accent transition-colors">
+                    <i class="fas fa-redo mr-2"></i>
+                    Tentar Novamente
+                </button>
+                <a href="/" class="block bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors">
+                    <i class="fas fa-home mr-2"></i>
+                    Voltar ao Início
+                </a>
+            </div>
+            
+            <!-- Contact -->
+            <div class="mt-8 pt-8 border-t">
+                <p class="text-gray-600 mb-4">Problema persistindo?</p>
+                <a href="https://wa.me/5542982553336" target="_blank" class="text-primary hover:text-accent font-medium">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    Entre em contato pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

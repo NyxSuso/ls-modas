@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - <%= site.title %></title>
+    <meta name="description" content="<%= site.description %>">
+    <meta name="keywords" content="<%= site.keywords %>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513',
+                        secondary: '#F5F5DC',
+                        accent: '#D2B48C'
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-gray-50 font-montserrat">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <!-- Top Bar -->
+            <div class="border-b border-gray-200 py-2">
+                <div class="flex justify-between items-center text-sm">
+                    <div class="flex items-center space-x-4">
+                        <a href="tel:+55<%= store.whatsapp %>" class="text-primary hover:text-accent transition-colors">
+                            <i class="fab fa-whatsapp mr-1"></i>
+                            (<%= store.whatsapp.substring(0,2) %>) <%= store.whatsapp.substring(2,7) %>-<%= store.whatsapp.substring(7) %>
+                        </a>
+                        <a href="https://instagram.com/<%= store.instagram.replace('@', '') %>" target="_blank" class="text-primary hover:text-accent transition-colors">
+                            <i class="fab fa-instagram mr-1"></i>
+                            <%= store.instagram %>
+                        </a>
+                    </div>
+                    <div class="text-gray-600 hidden md:block">
+                        <i class="fas fa-map-marker-alt mr-1"></i>
+                        <%= store.address %>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Navigation -->
+            <nav class="py-4">
+                <div class="flex justify-between items-center">
+                    <!-- Logo -->
+                    <a href="/" class="flex items-center">
+                        <img src="/images/logo.jpg" alt="<%= store.name %>" class="h-16 w-auto mr-3">
+                        <div>
+                            <p class="text-sm text-gray-600"><%= store.slogan %></p>
+                        </div>
+                    </a>
+                    
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/" class="nav-link active">Início</a>
+                        <a href="/loja" class="nav-link">Loja</a>
+                        <a href="/sobre" class="nav-link">Sobre</a>
+                        <a href="/contato" class="nav-link">Contato</a>
+                        <a href="https://www.instagram.com/luanymodaseacessorios/" 
+                           target="_blank" 
+                           class="text-pink-500 hover:text-pink-600 transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://wa.me/5542998255336?text=Olá! Gostaria de saber mais sobre os produtos." 
+                           target="_blank" 
+                           class="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition-colors shadow-lg">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            WhatsApp
+                        </a>
+                        <a href="/admin" class="nav-link text-gray-500 hover:text-primary transition-colors">
+                            <i class="fas fa-cog mr-1"></i>Admin
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu -->
+                <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+                    <div class="flex flex-col space-y-3">
+                        <a href="/" class="nav-link-mobile active">Início</a>
+                        <a href="/loja" class="nav-link-mobile">Loja</a>
+                        <a href="/sobre" class="nav-link-mobile">Sobre</a>
+                        <a href="/contato" class="nav-link-mobile">Contato</a>
+                        <a href="https://www.instagram.com/luanymodaseacessorios/" 
+                           target="_blank" 
+                           class="nav-link-mobile text-pink-500">
+                            <i class="fab fa-instagram mr-2"></i>Instagram
+                        </a>
+                        <a href="https://wa.me/5542998255336?text=Olá! Gostaria de saber mais sobre os produtos." 
+                           target="_blank" 
+                           class="bg-green-500 text-white px-4 py-2 rounded-full text-center hover:bg-green-600 transition-colors shadow-lg">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            WhatsApp
+                        </a>
+                        <a href="/admin" class="nav-link-mobile text-gray-500">
+                            <i class="fas fa-cog mr-1"></i>Admin
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="slide-in-left">
+                    <h2 class="font-playfair font-bold text-4xl md:text-6xl mb-6">
+                        Coleção 2025
+                    </h2>
+                    <p class="text-xl md:text-2xl mb-4 text-secondary">
+                        <%= store.slogan %>
+                    </p>
+                    <p class="text-lg mb-8 text-gray-200 leading-relaxed">
+                        Descubra nossa nova coleção com peças únicas que realçam sua personalidade e estilo. 
+                        Moda feminina de qualidade premium com atendimento personalizado.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="/loja" class="btn-secondary text-center">
+                            <i class="fas fa-shopping-bag mr-2"></i>
+                            Ver Coleção
+                        </a>
+                        <a href="/loja?categoria=promocoes" class="btn-outline text-center">
+                            <i class="fas fa-tags mr-2"></i>
+                            Ver Novidades
+                        </a>
+                    </div>
+                </div>
+                <div class="slide-in-right">
+                    <div class="relative">
+                        <img src="/images/hero-fashion.jpg" alt="Coleção 2025" class="rounded-xl shadow-2xl w-full">
+                        <div class="absolute -bottom-8 -right-6 bg-gradient-to-r from-primary to-accent text-white p-6 rounded-xl shadow-2xl">
+                            <div class="text-center">
+                                <p class="text-sm font-medium text-gray-200">Novos produtos</p>
+                                <p class="text-2xl font-bold">Toda semana</p>
+                                <div class="mt-2 flex items-center justify-center text-sm">
+                                    <i class="fas fa-credit-card mr-2"></i>
+                                    <span>Até 12x sem juros</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-on-scroll" data-animation="slide-top">
+                <h3 class="font-playfair font-bold text-3xl md:text-4xl text-shimmer mb-4">
+                    Nossas Categorias
+                </h3>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto animate-on-scroll" data-animation="fade-scale" data-delay="200">
+                    Explore nossa seleção cuidadosa de produtos organizados por categoria para facilitar sua escolha
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 stagger-group">
+                <% categories.forEach((category, index) => { %>
+                <div class="card-tilt hover-lift-rotate animate-on-scroll" data-animation="slide-bottom" data-delay="<%= index * 150 %>">
+                    <div class="relative overflow-hidden rounded-xl">
+                        <img src="/images/category-<%= category.id %>.jpg" alt="<%= category.name %>" class="w-full h-64 object-cover" data-src="/images/category-<%= category.id %>.jpg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-center justify-center opacity-0 hover:opacity-100 transition-all duration-500">
+                            <a href="/loja?categoria=<%= category.id %>" class="btn-magnetic focus-ring">
+                                Ver Produtos
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-playfair font-bold text-xl text-gradient-modern mb-2 mouse-trail"><%= category.name %></h4>
+                        <p class="text-gray-600 mb-4 leading-relaxed"><%= category.description %></p>
+                        <a href="/loja?categoria=<%= category.id %>" class="text-primary hover:text-accent font-medium hover-intelligent transition-all duration-300">
+                            Explorar categoria <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-on-scroll" data-animation="slide-top">
+                <h3 class="font-playfair font-bold text-4xl md:text-5xl text-shimmer mb-4">
+                    Produtos em Destaque
+                </h3>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed animate-on-scroll" data-animation="fade-scale" data-delay="200">
+                    Seleção especial dos nossos produtos mais populares e novidades da temporada
+                </p>
+                <div class="mt-6 w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full animate-on-scroll" data-animation="slide-bottom" data-delay="400"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12 stagger-group">
+                <% featuredProducts.slice(0, 3).forEach((product, index) => { %>
+                <div class="card-tilt card-reveal hover-lift-rotate animate-on-scroll" data-animation="morph" data-delay="<%= index * 200 %>">
+                    <div class="relative overflow-hidden rounded-xl">
+                        <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-80 object-cover" data-src="<%= product.image %>">
+                        <div class="absolute top-4 left-4">
+                            <span class="glass-card px-3 py-1 rounded-full text-primary font-semibold text-sm hover-glow-pulse">Destaque</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center opacity-0 hover:opacity-100 transition-all duration-500">
+                            <button class="btn-magnetic mb-4 whatsapp-product-btn focus-ring" 
+                                    data-product="<%= product.name %>" 
+                                    data-whatsapp="42998255336">
+                                <i class="fab fa-whatsapp mr-2"></i>
+                                Comprar pelo WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-xl text-gradient-modern mb-2 mouse-trail"><%= product.name %></h4>
+                        <p class="text-gray-600 mb-4 leading-relaxed"><%= product.description %></p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary text-shimmer"><%= product.price %></span>
+                            <a href="/produto/<%= product.id %>" class="btn-magnetic text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 hover-intelligent">
+                                Ver detalhes <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+            
+            <div class="text-center animate-on-scroll" data-animation="elastic" data-delay="600">
+                <a href="/loja" class="btn-magnetic focus-ring">
+                    <i class="fas fa-shopping-bag mr-2"></i>
+                    Ver Todos os Produtos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h3 class="font-playfair font-bold text-3xl md:text-4xl text-primary mb-4">
+                    O que Nossas Clientes Dizem
+                </h3>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Depoimentos reais de clientes satisfeitas com nossos produtos e atendimento
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold text-gray-800">Maria Silva</h5>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Produtos de excelente qualidade e atendimento personalizado. Sempre encontro peças únicas que combinam perfeitamente com meu estilo!"
+                    </p>
+                </div>
+                
+                <div class="testimonial-card animate-on-scroll" style="animation-delay: 0.2s">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold text-gray-800">Ana Costa</h5>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "A Luany tem um gosto impecável para moda. Cada peça que compro vira minha favorita. Recomendo de olhos fechados!"
+                    </p>
+                </div>
+                
+                <div class="testimonial-card animate-on-scroll" style="animation-delay: 0.4s">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold text-gray-800">Carla Santos</h5>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Entrega rápida, produtos lindos e preços justos. A LS Modas se tornou minha loja de referência para todas as ocasiões!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 hero-gradient text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-3xl mx-auto animate-on-scroll">
+                <h3 class="font-playfair font-bold text-3xl md:text-4xl mb-6">
+                    Pronta para Renovar seu Guarda-Roupa?
+                </h3>
+                <p class="text-xl mb-8 text-secondary">
+                    Entre em contato conosco pelo WhatsApp e descubra as novidades da temporada. 
+                    Atendimento personalizado e produtos únicos te esperam!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://wa.me/55<%= store.whatsapp %>?text=Olá! Gostaria de conhecer as novidades da coleção 2025." 
+                       target="_blank" 
+                       class="whatsapp-btn">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Falar no WhatsApp
+                    </a>
+                    <a href="/loja" class="btn-secondary">
+                        <i class="fas fa-shopping-bag mr-2"></i>
+                        Explorar Loja
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo e Descrição -->
+                <div class="md:col-span-2">
+                    <h3 class="font-playfair font-bold text-2xl mb-4"><%= store.name %></h3>
+                    <p class="text-secondary mb-4"><%= store.slogan %></p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Oferecemos moda feminina de qualidade com estilo único e atendimento personalizado. 
+                        Cada peça é cuidadosamente selecionada para realçar sua beleza e personalidade.
+                    </p>
+                </div>
+                
+                <!-- Links Rápidos -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-gray-300 hover:text-secondary transition-colors">Início</a></li>
+                        <li><a href="/loja" class="text-gray-300 hover:text-secondary transition-colors">Loja Online</a></li>
+                        <li><a href="/sobre" class="text-gray-300 hover:text-secondary transition-colors">Sobre Nós</a></li>
+                        <li><a href="/contato" class="text-gray-300 hover:text-secondary transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contato -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contato</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fab fa-whatsapp mr-3"></i>
+                            <a href="https://wa.me/5542998255336" target="_blank" class="text-gray-300 hover:text-secondary transition-colors">
+                                (42) 99825-5336
+                            </a>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-instagram mr-3"></i>
+                            <a href="https://www.instagram.com/luanymodaseacessorios/" target="_blank" class="text-gray-300 hover:text-secondary transition-colors">
+                                @luanymodaseacessorios
+                            </a>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1"></i>
+                            <span class="text-gray-300">Rua das Flores, 123 - Centro, Cidade - PR</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Horários -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Horário de Funcionamento</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <div class="flex justify-between">
+                            <span>Segunda à Sexta:</span>
+                            <span>09:30 às 19:30</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sábado:</span>
+                            <span>10:00 às 19:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Domingo:</span>
+                            <span class="text-red-400">Fechado</span>
+                        </div>
+                        <div class="mt-3 p-3 bg-green-600 rounded-lg text-center">
+                            <i class="fas fa-credit-card mr-2"></i>
+                            <span class="font-semibold">Até 12x sem juros</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center">
+                <p class="text-gray-300">
+                    © <%= new Date().getFullYear() %> <%= store.name %>. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-accent transition-colors hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+</body>
+</html>
+

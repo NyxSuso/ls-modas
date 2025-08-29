@@ -1,0 +1,1082 @@
+/* Custom Styles for LS Modas */
+
+/* Navigation Styles */
+.nav-link {
+    @apply text-gray-700 hover:text-primary transition-colors duration-300 font-medium;
+}
+
+.nav-link.active {
+    @apply text-primary font-semibold;
+}
+
+.nav-link-mobile {
+    @apply text-gray-700 hover:text-primary transition-colors duration-300 font-medium py-2 px-4 rounded;
+}
+
+.nav-link-mobile.active {
+    @apply text-primary font-semibold bg-secondary;
+}
+
+/* Button Styles */
+.btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg hover:bg-accent transition-all duration-300 font-medium;
+}
+
+.btn-secondary {
+    @apply bg-secondary text-primary px-6 py-3 rounded-lg hover:bg-accent hover:text-white transition-all duration-300 font-medium border border-primary;
+}
+
+.btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg hover:bg-primary hover:text-white transition-all duration-300 font-medium;
+}
+
+/* Card Styles */
+.product-card {
+    @apply bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+}
+
+.category-card {
+    @apply bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:scale-105;
+}
+
+/* Hero Section */
+.hero-gradient {
+    background: linear-gradient(135deg, #8B4513 0%, #D2B48C 100%);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+/* Hover Effects */
+.hover-lift {
+    @apply transition-transform duration-300;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+    @apply bg-green-500 text-white px-6 py-3 rounded-full hover:bg-green-600 transition-all duration-300 font-medium shadow-lg hover:shadow-xl;
+}
+
+/* Price Styling */
+.price {
+    @apply text-2xl font-bold text-primary;
+}
+
+.price-old {
+    @apply text-lg text-gray-500 line-through;
+}
+
+/* Form Styles */
+.form-input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+}
+
+.form-textarea {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 resize-none;
+}
+
+/* Loading Animation */
+.loading {
+    @apply inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin;
+}
+
+/* Responsive Images */
+.responsive-img {
+    @apply w-full h-auto object-cover;
+}
+
+/* Testimonial Styles */
+.testimonial-card {
+    @apply bg-white p-6 rounded-xl shadow-lg border-l-4 border-primary;
+}
+
+/* Badge Styles */
+.badge-featured {
+    @apply bg-primary text-white px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-new {
+    @apply bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-sale {
+    @apply bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium;
+}
+
+/* Carousel Styles */
+.carousel-container {
+    @apply relative overflow-hidden rounded-xl;
+}
+
+.carousel-slide {
+    @apply w-full h-full object-cover;
+}
+
+.carousel-nav {
+    @apply absolute top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 text-primary p-2 rounded-full transition-all duration-300;
+}
+
+.carousel-dots {
+    @apply flex justify-center space-x-2 mt-4;
+}
+
+.carousel-dot {
+    @apply w-3 h-3 rounded-full bg-gray-300 cursor-pointer transition-all duration-300;
+}
+
+.carousel-dot.active {
+    @apply bg-primary;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .hero-gradient {
+        background: linear-gradient(180deg, #8B4513 0%, #D2B48C 100%);
+    }
+    
+    .product-grid {
+        @apply grid-cols-1 sm:grid-cols-2;
+    }
+    
+    .category-grid {
+        @apply grid-cols-1 sm:grid-cols-2;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8B4513;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D2B48C;
+}
+
+
+
+/* Modern Design Enhancements */
+
+/* Glassmorphism Effects */
+.glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Modern Gradients */
+.modern-gradient {
+    background: linear-gradient(135deg, #8B4513 0%, #CD853F 25%, #D2B48C 50%, #F5DEB3 75%, #FFF8DC 100%);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #8B4513, #CD853F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Enhanced Hover Effects */
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Modern Button Styles */
+.btn-modern {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 32px;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.6);
+}
+
+.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-modern:hover::before {
+    left: 100%;
+}
+
+/* Pulse Animation for WhatsApp Button */
+.pulse-whatsapp {
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+/* Modern Card Styles */
+.modern-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modern-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Floating Elements */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Modern Typography */
+.text-gradient {
+    background: linear-gradient(135deg, #8B4513, #CD853F, #D2B48C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Modern Loading Animation */
+.loading-dots {
+    display: inline-block;
+}
+
+.loading-dots::after {
+    content: '';
+    animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        color: rgba(0,0,0,0);
+        text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);
+    }
+    40% {
+        color: black;
+        text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);
+    }
+    60% {
+        text-shadow: .25em 0 0 black, .5em 0 0 rgba(0,0,0,0);
+    }
+    80%, 100% {
+        text-shadow: .25em 0 0 black, .5em 0 0 black;
+    }
+}
+
+/* Modern Testimonial Cards */
+.testimonial-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Product Cards */
+.product-card-modern {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.product-card-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(210, 180, 140, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card-modern:hover::before {
+    opacity: 1;
+}
+
+.product-card-modern:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Badge Styles */
+.badge-modern {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+    .modern-card {
+        padding: 1.5rem;
+    }
+    
+    .btn-modern {
+        padding: 10px 24px;
+        font-size: 0.875rem;
+    }
+}
+
+
+
+/* ===== ESTILOS MODERNOS AVANÇADOS ===== */
+
+/* Glassmorphism Effects */
+.glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.glass-dark {
+    background: rgba(139, 69, 19, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 69, 19, 0.18);
+}
+
+/* Gradient Backgrounds Modernos */
+.gradient-modern {
+    background: linear-gradient(135deg, #8B4513 0%, #D2B48C 50%, #F5F5DC 100%);
+}
+
+.gradient-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.gradient-hover {
+    background: linear-gradient(145deg, #8B4513 0%, #A0522D 100%);
+    transition: all 0.3s ease;
+}
+
+.gradient-hover:hover {
+    background: linear-gradient(145deg, #A0522D 0%, #8B4513 100%);
+    transform: translateY(-2px);
+}
+
+/* Animações Modernas */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-modern {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes slideInFromLeft {
+    0% { transform: translateX(-100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInFromRight {
+    0% { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Classes de Animação */
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+.pulse-modern {
+    animation: pulse-modern 2s ease-in-out infinite;
+}
+
+.slide-left {
+    animation: slideInFromLeft 0.8s ease-out;
+}
+
+.slide-right {
+    animation: slideInFromRight 0.8s ease-out;
+}
+
+.bounce-in {
+    animation: bounceIn 0.6s ease-out;
+}
+
+/* Efeitos de Hover Modernos */
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.hover-glow {
+    transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 30px rgba(139, 69, 19, 0.4);
+    transform: scale(1.02);
+}
+
+.hover-rotate {
+    transition: transform 0.3s ease;
+}
+
+.hover-rotate:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+/* Botões Modernos */
+.btn-modern {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(45deg, #8B4513, #D2B48C);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-modern:hover::before {
+    left: 100%;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.3);
+}
+
+/* Cards Modernos */
+.modern-card {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 
+        20px 20px 60px #d1d1d1,
+        -20px -20px 60px #ffffff;
+    transition: all 0.3s ease;
+}
+
+.modern-card:hover {
+    box-shadow: 
+        25px 25px 70px #c1c1c1,
+        -25px -25px 70px #ffffff;
+    transform: translateY(-5px);
+}
+
+/* Texto com Gradiente */
+.text-gradient {
+    background: linear-gradient(45deg, #8B4513, #D2B48C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-gradient-modern {
+    background: linear-gradient(135deg, #8B4513 0%, #CD853F 50%, #D2B48C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Bordas Modernas */
+.border-gradient {
+    border: 2px solid;
+    border-image: linear-gradient(45deg, #8B4513, #D2B48C) 1;
+    border-radius: 12px;
+}
+
+/* Loading Animations */
+.loading-dots {
+    display: inline-block;
+}
+
+.loading-dots::after {
+    content: '';
+    animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+}
+
+/* Scroll Animations */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Improvements */
+@media (max-width: 768px) {
+    .modern-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+    
+    .btn-modern {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .modern-card {
+        background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+        box-shadow: 
+            20px 20px 60px #0d0d0d,
+            -20px -20px 60px #474747;
+    }
+}
+
+/* Micro-interactions */
+.micro-bounce {
+    transition: transform 0.1s ease;
+}
+
+.micro-bounce:active {
+    transform: scale(0.95);
+}
+
+.ripple-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-effect::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ripple-effect:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+
+/* ===== ANIMAÇÕES SOFISTICADAS E MICROINTERAÇÕES ===== */
+
+/* Animações de Entrada Avançadas */
+@keyframes slideInFromBottom {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideInFromTop {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes slideInStagger {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@keyframes morphIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) skewX(10deg);
+        filter: blur(10px);
+    }
+    50% {
+        transform: scale(1.1) skewX(-5deg);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) skewX(0deg);
+        filter: blur(0px);
+    }
+}
+
+@keyframes elasticIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    75% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Classes de Animação Sofisticadas */
+.animate-slide-bottom {
+    animation: slideInFromBottom 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-slide-top {
+    animation: slideInFromTop 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-fade-scale {
+    animation: fadeInScale 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-stagger {
+    animation: slideInStagger 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-morph {
+    animation: morphIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-elastic {
+    animation: elasticIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Delays para Animações Escalonadas */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+/* Microinterações Avançadas */
+.btn-magnetic {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+}
+
+.btn-magnetic::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-magnetic:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-magnetic:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(139, 69, 19, 0.3);
+}
+
+.btn-magnetic:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* Cards com Efeitos Avançados */
+.card-tilt {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-style: preserve-3d;
+}
+
+.card-tilt:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(20px);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.card-reveal {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-reveal::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.8s;
+}
+
+.card-reveal:hover::after {
+    left: 100%;
+}
+
+/* Efeitos de Texto Avançados */
+.text-shimmer {
+    background: linear-gradient(45deg, #8B4513, #D2B48C, #8B4513);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.text-typewriter {
+    overflow: hidden;
+    border-right: 2px solid #8B4513;
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #8B4513; }
+}
+
+/* Efeitos de Hover Sofisticados */
+.hover-lift-rotate {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hover-lift-rotate:hover {
+    transform: translateY(-10px) rotate(2deg) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.hover-glow-pulse {
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.hover-glow-pulse::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #8B4513, #D2B48C, #8B4513);
+    border-radius: inherit;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s;
+    animation: pulse-glow 2s infinite;
+}
+
+.hover-glow-pulse:hover::before {
+    opacity: 1;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Efeitos de Loading Sofisticados */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Efeitos de Scroll Avançados */
+.parallax-slow {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.sticky-reveal {
+    position: sticky;
+    top: 20px;
+    transition: all 0.3s ease;
+}
+
+.sticky-reveal.scrolled {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+/* Efeitos de Interação com Mouse */
+.mouse-trail {
+    position: relative;
+}
+
+.mouse-trail::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(139, 69, 19, 0.3), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.mouse-trail:hover::after {
+    opacity: 1;
+    animation: trail-follow 0.1s ease-out;
+}
+
+@keyframes trail-follow {
+    to { transform: scale(1.5); opacity: 0; }
+}
+
+/* Efeitos de Foco Melhorados */
+.focus-ring {
+    transition: all 0.2s ease;
+}
+
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 
+        0 0 0 3px rgba(139, 69, 19, 0.1),
+        0 0 0 6px rgba(139, 69, 19, 0.05);
+    transform: scale(1.02);
+}
+
+/* Estados de Carregamento Interativos */
+.btn-loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsividade para Animações */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-tilt:hover {
+        transform: none;
+    }
+    
+    .hover-lift-rotate:hover {
+        transform: translateY(-5px) scale(1.02);
+    }
+}
+
